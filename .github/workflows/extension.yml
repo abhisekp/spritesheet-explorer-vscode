@@ -68,4 +68,4 @@ jobs:
         with:
           name: spritesheet-explorer-vscode
       - name: Publish to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce@4.0.2 publish --oidc --packagePath spritesheet-explorer-vscode.vsix
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath spritesheet-explorer-vscode.vsix
