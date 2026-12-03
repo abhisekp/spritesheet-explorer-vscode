@@ -1,0 +1,54 @@
+{
+  "name": "spritesheet-explorer-vscode",
+  "displayName": "Spritesheet Explorer",
+  "description": "Browse, animate, slice, and export sprites from local texture atlases in VS Code.",
+  "version": "0.1.0",
+  "publisher": "abhisekp",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhisekp/spritesheet-explorer-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "spritesheetExplorer.open",
+        "title": "Open Spritesheet Explorer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "spritesheetExplorer.open",
+          "when": "explorerResourceIsFolder || resourceExtname =~ /\\.(xml|json|atlas|plist|ya?ml|png|webp|jpe?g|gif|bmp)$/i",
+          "group": "navigation@20"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fast-xml-parser": "5.12.1",
+    "js-yaml": "4.3.2",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

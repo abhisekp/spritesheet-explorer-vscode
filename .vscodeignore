@@ -1,0 +1,9 @@
+.github/**
+scripts/**
+src/**
+tests/**
+media/**
+tsconfig.json
+package-lock.json
+.gitignore
+
