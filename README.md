@@ -12,8 +12,15 @@ Click a sprite in the atlas or search the sprite tree. Select frames with the ch
 
 The Explorer context menu supports PNG, WebP, JPEG, GIF, and BMP sheets and XML TextureAtlas, JSON, Atlas, Plist, and YAML metadata. Compatible metadata layouts are inherited from [Spritesheet Explorer](https://github.com/abhisekp/spritesheet-explorer).
 
+## Screenshots
+
+![Sprite tree, selected sprite, and texture atlas in VS Code](vscode-atlas.png)
+
+![Seven-frame animation preview in VS Code](vscode-animation.png)
+
 ## Development
 
 Run `npm ci`, `npm test`, and `npm run build`. To debug, launch VS Code with `code --extensionDevelopmentPath=<absolute path to this checkout>`.
 
 Pull requests and branch pushes build and package the extension. Push a tag matching the package version (for example, `v0.1.0`) to publish a release and attach the VSIX. Marketplace publishing uses GitHub Actions Trusted Publishing (OIDC) for the `abhisekp` publisher. The `extension.yml` workflow can also be run manually from `main` to publish its current package version.
+
