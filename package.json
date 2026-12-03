@@ -2,7 +2,7 @@
   "name": "spritesheet-explorer-vscode",
   "displayName": "Spritesheet Explorer",
   "description": "Browse, animate, slice, and export sprites from local texture atlases in VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "abhisekp",
   "license": "MIT",
   "repository": {
@@ -50,5 +50,6 @@
     "lucide-react": "0.468.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
-  }
+  },
+  "icon": "icon.png"
 }
