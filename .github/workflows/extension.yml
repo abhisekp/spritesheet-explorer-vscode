@@ -2,6 +2,7 @@ name: VS Code extension
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
     tags: ['v*']
@@ -53,9 +54,12 @@ jobs:
           fi
 
   publish:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     needs: package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -64,12 +68,4 @@ jobs:
         with:
           name: spritesheet-explorer-vscode
       - name: Publish to Visual Studio Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::error::Set the VSCE_PAT repository secret for the abhisekp publisher."
-            exit 1
-          fi
-          npx --yes @vscode/vsce@3 publish --packagePath spritesheet-explorer-vscode.vsix
-
+        run: npx --yes @vscode/vsce@4.0.2 publish --oidc --packagePath spritesheet-explorer-vscode.vsix
