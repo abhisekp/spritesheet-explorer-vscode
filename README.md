@@ -16,5 +16,4 @@ The Explorer context menu supports PNG, WebP, JPEG, GIF, and BMP sheets and XML 
 
 Run `npm ci`, `npm test`, and `npm run build`. To debug, launch VS Code with `code --extensionDevelopmentPath=<absolute path to this checkout>`.
 
-Pull requests and branch pushes build and package the extension. Push a tag matching the package version (for example, `v0.1.0`) to publish a release and attach the VSIX. Marketplace publishing uses the `VSCE_PAT` repository secret for the `abhisekp` publisher.
-
+Pull requests and branch pushes build and package the extension. Push a tag matching the package version (for example, `v0.1.0`) to publish a release and attach the VSIX. Marketplace publishing uses GitHub Actions Trusted Publishing (OIDC) for the `abhisekp` publisher. The `extension.yml` workflow can also be run manually from `main` to publish its current package version.
